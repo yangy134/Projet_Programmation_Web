@@ -16,7 +16,7 @@ Flight::set('lien', $link);
 
 //Les routes !!
 
-Flight::route('/', function () {
+Flight::route('/accueil', function () {
     Flight::render('accueil');
 });
 
