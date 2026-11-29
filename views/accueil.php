@@ -3,9 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="assets/style_accueil.css">
+    <title>Escape Game</title>
 </head>
 <body>
-    <h1>Bonsoir !</h1>
+    <header>
+        <nav>
+            <ul>
+                <li>Logo</a></li>
+                <li>titre</li>
+                <li>Inscription</li>
+            </ul>
+        </nav>
+    </header>
+    <h1>Salut à toi jeune voleur !</h1>
 </body>
 </html>
