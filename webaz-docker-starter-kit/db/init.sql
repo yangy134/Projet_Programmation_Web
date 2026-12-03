@@ -8,6 +8,14 @@ CREATE TABLE points (
     geom geometry(Point, 4326)
 );
 
+CREATE TABLE joueur (
+    id SERIAL PRIMARY KEY,
+    pseudo TEXT,
+    mdp TEXT,
+    nv1_fini bool,
+    
+);
+
 -- Insérer des données exemples
 INSERT INTO points (name, geom) VALUES
 ('Paris', ST_SetSRID(ST_MakePoint(2.3522, 48.8566), 4326)),
