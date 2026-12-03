@@ -12,8 +12,14 @@ CREATE TABLE joueur (
     id SERIAL PRIMARY KEY,
     pseudo TEXT,
     mdp TEXT,
-    nv1_fini bool,
-    
+    nv1_fini boolean,
+    nv1_score integer,
+    nv2_fini boolean,
+    nv2_score integer,
+    nv3_fini boolean,
+    nv3_score integer,
+    nv4_fini boolean,
+    nv4_score integer,
 );
 
 -- Insérer des données exemples
