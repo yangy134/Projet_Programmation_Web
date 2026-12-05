@@ -1,0 +1,46 @@
+
+
+
+/* contenu hors barre de navigation*/
+
+.contenu{
+    padding-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+}
+
+.contenu img{
+    height: 100px;
+}
+
+/* gestion de l'affichage des niveaux */
+
+.niveau{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1200px;
+    width: 90%;
+    background-color: rgb(68, 43, 6);
+    padding: 20px;
+    color: white;
+    place-items: center;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 30px;
+
+    /* transitions */
+    transition: transform 0.3s ease;
+}
+
+.niveau:hover{
+    transform: scale(1.1);
+    background-color: rgb(96, 71, 34);
+}
+
+p{
+    font-family: "Mogra", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}

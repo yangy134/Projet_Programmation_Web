@@ -1,0 +1,68 @@
+
+/* image de fond*/
+
+body{
+    background : linear-gradient(rgba(240, 240, 227, 0.7), rgba(240, 240, 227, 0.7)), url("https://medusa-cartes.s3.fr-par.scw.cloud/1779188995714-IMG_9668-2.jpg");
+    background-size: cover;
+    margin : auto ;
+}
+
+
+/* style du menu de navigation */
+
+nav{
+    background-color: rgb(94, 72, 31);
+    display: flex;
+    margin: 0px;
+    padding: 10px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav img{
+    width: 100px;
+    transition: transform 0.3s ease;
+}
+
+nav img:hover{
+    transform: scale(1.1);
+}
+
+nav ul{
+    display: flex;
+    list-style: none; /* Enlève les puces */
+    padding: 0;
+    margin: 0;
+    gap: 25px;
+    align-items: center;
+    list-style: none;
+}
+
+nav ul li{
+    font-family: "Mogra", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: rgb(255, 255, 255); 
+}
+
+
+nav form{
+    margin: 0;
+    margin-right: 20px;
+    transition: transform 0.3s ease;
+}
+
+nav form:hover{
+    transform: scale(1.1);
+}
+
+nav form button{
+    font-family: "Mogra", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    padding: 5px;
+    color: rgb(0, 0, 0); 
+}
