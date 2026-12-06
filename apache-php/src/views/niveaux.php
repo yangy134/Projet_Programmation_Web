@@ -13,13 +13,13 @@
 <body>
     <header>
         <nav>
-            <a href="/Projet_web/Projet_Programmation_Web/">
-                <img src="assets/Logo-escapegame-blanc.png" alt="logo de l'escape game">
+            <a href="/">
+                <img src="images/Logo-escapegame-blanc.png" alt="logo de l'escape game">
             </a>
             <ul>
                 <li>La meilleure escape game du monde!!!</li>
             </ul>
-            <form action="/Projet_web/Projet_Programmation_Web/connexion" method="get">
+            <form action="/connexion" method="get">
                 <button type="submit">Se connecter</button>
             </form>
         </nav>
