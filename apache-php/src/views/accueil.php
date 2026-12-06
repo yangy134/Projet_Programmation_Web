@@ -28,7 +28,7 @@
         <h1>Salut à toi jeune voleur !</h1>
         <div class="menu_jeu">
             <a href="/niveaux">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3wkWwLIsU5syvhArZUWModSVY4PAEnwP9ycfzX0_-VdyEVIqxnW043Fg&s=10" alt="">
+                <div id='imageVoleur'></div>
             </a>
         </div>
     </div>

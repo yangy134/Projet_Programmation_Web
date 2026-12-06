@@ -25,7 +25,7 @@
         </nav>
     </header>
     <div class="connexion">
-        <form action="/Projet_web/Projet_Programmation_Web/">
+        <form action="/">
             <label>Ton nom: <input type="text" name="user"></label><br>
             <label>Ton mot de passe: <input type="password" name="pass" ></label><br>
             <button>Envoyer</button>
