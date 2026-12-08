@@ -22,9 +22,8 @@
     <div id="interface">
 
         <div id="carte" ref="carte"></div>
-
-        <div id="inventaire">
-        </div>
+        {{plot_item()}}
+        <div id="inventaire"></div>
         
         <div id="indications" class="ecriture">
             Objectifs : Il faut trouver la carte et faire blablabla biboup padapouf scloubidoupe 
