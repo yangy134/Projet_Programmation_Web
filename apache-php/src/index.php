@@ -22,6 +22,9 @@ Flight::route('/niveaux', function () {
     Flight::render('niveaux');
 });
 
+Flight::route('/niveau1', function () {
+    Flight::render('niveau1');
+});
 
 Flight::start();
 
