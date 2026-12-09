@@ -36,7 +36,8 @@
         
         
         <div id="indications" class="ecriture">
-            Objectifs : Il faut trouver la carte et faire blablabla biboup padapouf scloubidoupe 
+            <p class="quete">Quête: {{get_quete()}}</p>
+            <p class="objectif">Objectif actuel: {{get_objectif()}}</p>  
         </div> 
     
     </div>
