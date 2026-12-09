@@ -1,0 +1,38 @@
+
+/* style de la page d'accueil*/
+
+@keyframes txt_flottant {
+    0%       { transform: translateY(0.5em); }
+    50%      { transform: translateY(-0.2em); }
+    100%     {transform: translateY(0.5em);}
+}
+
+
+.contenu{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+}
+
+h1{
+    padding: 100px;
+    font-size: 50px;
+    font-family: "Mogra", system-ui;
+    animation: txt_flottant 2s ease-in-out infinite;
+
+}
+
+
+#imageVoleur {
+    background: url(../images/voleur.png);
+    margin-top: 0px;
+    width: 600px;
+    height: 400px;
+    transition: transform 0.3s ease;
+}
+
+#imageVoleur:hover {
+    background: url(../images/voleur_prit.png);
+    transform: scale(1.1);
+}
