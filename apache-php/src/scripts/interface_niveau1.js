@@ -4,7 +4,9 @@ let interface = Vue.createApp({
     return {
       zoom : 13,
       initialisation: false,
-      Items : false,
+      inventaire: [],
+      selectedIndex: null,
+      selectedItem: null,
     };
   },
 
@@ -12,6 +14,7 @@ let interface = Vue.createApp({
   mounted() {
     // On crée la carte
     this.initCarte();
+    this.plot_item();
   },
 
   // Avant de quitter l'app on efface la carte
@@ -61,19 +64,20 @@ let interface = Vue.createApp({
         layers: [],
       });
       // Ajout aux layers de la carte
+      this.ItemFinal = new ol.layer.Group({
+        name: "itemFinal",
+        layers: [],
+      });
       this.map.addLayer(this.myItems);
-      this.Items = this.myItems;
     },
 
     plot_item() {
       if (!this.initialisation) {
-        console.log('bonjour');
-        fetch("/api/objets")
-        .then(function (resultHTTP) {
-          console.log('au revoir');
+        fetch("/api/objets/niveau1")
+        .then((resultHTTP) =>{
           return resultHTTP.json();
         })
-        .then(function (results) {
+        .then((results) => {
           results.forEach((result) => {
             let position = [result.lat, result.long];
             let maFeature = new ol.Feature(
@@ -91,17 +95,75 @@ let interface = Vue.createApp({
                   scale: 0.2,
                 }),
               }),
-              minZoom: 15,
+              minZoom: result.minzoom,
             });
-            console.log('haha');
-            this.myItems.getLayers().push(marker);
+            // On ajoute les layers des items à la carte sauf si c'est un itam final, sinon on le met dans le layerGroup itemFinal
+            if (result.type=='final') {
+              this.ItemFinal.getLayers().push(marker);
+            } else {
+              this.myItems.getLayers().push(marker);
+            } 
           });
         });
+        
         this.initialisation = true;
+
       }
     },
 
+    unplot_item(feature) {
+      this.myItems
+        .getLayers()
+        .getArray()
+        .forEach((layer) => {
+          if (layer.getSource().getFeatures()[0] == feature) {
+            this.myItems.getLayers().remove(layer);
+          }
+        });
+    },
+
+    placer_dans_inventaire(feature) {
+      this.inventaire.push(feature);
+    },
+
+    get_inventaire() {
+      let my_inventaire = this.inventaire.slice();
+      if (this.inventaire.length < 4) {
+        for (let i = this.inventaire.length; i < 4; i++) {
+          my_inventaire.push(null);
+        }
+      }
+      return my_inventaire;
+    },
+
+    selectItem(i) {
+      if (this.get_inventaire()[i] === null) return; // slot vide : on ignore
+        this.selectedIndex = this.selectedIndex === i ? null : i;
+        this.selectedItem = this.selectedItem === this.inventaire[i].get("jason").nom ? null : this.inventaire[i].get("jason").nom;
+    },
   },
-
-
 }).mount("#interface");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

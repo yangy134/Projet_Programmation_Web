@@ -35,9 +35,9 @@ Flight::route('/niveau1', function () {
     Flight::render('niveau1');
 });
 
-Flight::route('GET /api/objets', function () {
+Flight::route('GET /api/objets/niveau1', function () {
     $db = Flight::get("db");
-    $result = pg_query($db, "SELECT * FROM objets");
+    $result = pg_query($db, "SELECT id,name,type,valeur,path,ST_X(position::geometry) as lat, ST_Y(position::geometry) as long,minZoom FROM objets WHERE niveau=1");
     $objets = pg_fetch_all($result);
     Flight::json($objets);
 });

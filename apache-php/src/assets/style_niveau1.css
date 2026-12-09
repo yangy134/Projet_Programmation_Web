@@ -27,6 +27,7 @@ body {
     cursor: default;
 }
 
+
 #indications {
     background-color: rgb(119, 103, 30);
     grid-column: 1/3;

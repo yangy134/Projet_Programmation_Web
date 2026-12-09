@@ -22,8 +22,18 @@
     <div id="interface">
 
         <div id="carte" ref="carte"></div>
-        {{plot_item()}}
-        <div id="inventaire"></div>
+
+        <div id="inventaire">
+            
+            <div v-for="(item, i) in get_inventaire()"
+                class="item"
+                :class="{ selected: selectedIndex === i, vide: item === null }"
+                @click="selectItem(i)">
+                <img v-if="item !== null" :src="item.get('jason').path" alt="">
+            </div>
+
+        </div>
+        
         
         <div id="indications" class="ecriture">
             Objectifs : Il faut trouver la carte et faire blablabla biboup padapouf scloubidoupe 
@@ -31,7 +41,8 @@
     
     </div>
     <script src="scripts/interface_niveau1.js"></script>
-    
+    <script src="scripts/logique_niveau1.js"></script>
+
 
 </body>
 </html>
