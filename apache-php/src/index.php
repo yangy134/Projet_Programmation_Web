@@ -64,7 +64,6 @@ Flight::route('POST /tentative_connexion', function () {
             </script>";
         Flight::render('connexion');
     }
-    mysqli_stmt_close($requete);
 });
 
 // Gestion des connexions
