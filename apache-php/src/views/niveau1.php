@@ -31,9 +31,24 @@
             <ul>
                 <li>La meilleure escape game du monde!!!</li>
             </ul>
-            <form action="../src/connexion" method="get">
-                <button type="submit">Se connecter</button>
-            </form>
+            <?php 
+                if(isset($_POST['user'])){
+                $_SESSION['user'] = $_POST['user'];
+                };
+                if (isset($_SESSION['user'])) { 
+                ?>
+                    <form action="../src/connexion">
+                        <button type="submit"> Bonjour <?php echo $_SESSION['user'] ?> </button>
+                    </form> 
+                <?
+                } else { 
+                ?> 
+                <form action="../src/connexion">
+                    <button type="submit">Se connecter</button>
+                </form>
+                <?
+                } 
+            ?>
         </nav>
     </header>
 

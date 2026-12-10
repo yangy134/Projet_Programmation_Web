@@ -19,17 +19,47 @@
             <ul>
                 <li>La meilleure escape game du monde!!!</li>
             </ul>
-            <form action="../src/connexion" method="get">
-                <button type="submit">Se connecter</button>
-            </form>
+                <?php 
+                    if(isset($_POST['user'])){
+                    $_SESSION['user'] = $_POST['user'];
+                    };
+                    if (isset($_SESSION['user'])) { 
+                    ?>
+                        <form action="../src/connexion">
+                            <button type="submit"> Bonjour <?php echo $_SESSION['user'] ?> </button>
+                        </form> 
+                    <?
+                    } else { 
+                    ?> 
+                    <form action="../src/connexion">
+                        <button type="submit">Se connecter</button>
+                    </form>
+                    <?
+                    } 
+                ?> 
         </nav>
     </header>
     <div class="connexion">
-        <form action="/">
-            <label>Ton nom: <input type="text" name="user"></label><br>
-            <label>Ton mot de passe: <input type="password" name="pass" ></label><br>
-            <button>Envoyer</button>
-        </form>
+        <?php 
+            if(isset($_POST['user'])){
+            $_SESSION['user'] = $_POST['user'];
+            };
+            if (isset($_SESSION['user'])) { 
+            ?>
+                <form action="../src/deconnexion">
+                    <button type="submit"> Se déconnecter </button>
+                </form> 
+            <?
+            } else { 
+            ?> 
+            <form action="../src/" method=post>
+                <label>Ton nom: <input type="text" name="user"></label><br>
+                <label>Ton mot de passe: <input type="password" name="pass" ></label><br>
+                <button>Envoyer</button>
+            </form>
+            <?
+            } 
+        ?>
     </div>
     <p>bonsoir world!!</p>
 </body>

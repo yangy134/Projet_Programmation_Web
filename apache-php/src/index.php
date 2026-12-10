@@ -25,9 +25,23 @@ Flight::route('/', function () {
     Flight::render('accueil');
 });
 
+Flight::route('POST /', function () {
+    Flight::render('accueil');
+});
+
+// Gestion des connexions
+
 Flight::route('/connexion', function () {
     Flight::render('connexion');
 });
+
+Flight::route('/deconnexion', function () {
+    if (isset($_SESSION['user'])) { 
+        $_SESSION['user'] = null;
+    } 
+    Flight::redirect('/');
+});
+
 
 Flight::route('/niveaux', function () {
     Flight::render('niveaux');
@@ -36,6 +50,7 @@ Flight::route('/niveaux', function () {
 Flight::route('/niveau1', function () {
     Flight::render('niveau1');
 });
+
 
 Flight::route('GET /api/objets/niveau1', function () {
     $db = Flight::get("db");
