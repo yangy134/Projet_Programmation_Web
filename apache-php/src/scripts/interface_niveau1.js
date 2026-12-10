@@ -9,6 +9,8 @@ let interface = Vue.createApp({
       selectedItem: null,
       objectif: '',
       quete: '',
+      score_malus: null,
+      duree: '0s',
     };
   },
 
@@ -67,6 +69,7 @@ let interface = Vue.createApp({
       // Création de la carte
       // --------------------
       this.map = new ol.Map({
+        controls: [],
         // On dit sur quoi sera branché la carte 
         // this.$refs permet de récupérer les balises html marquées avec ref dans l'app, on veut ici la carte
         // La target c'est ce sur quoi va être la carte dans le html
@@ -147,13 +150,15 @@ let interface = Vue.createApp({
 
     retirer_de_inventaire(name) {
       if (this.IsInInventaire(name)){
+        let new_inventaire = [];
         this.inventaire.forEach(element => {
           if (element.get("jason").name==name) {
-            
             this.selectedItem = name == this.selectedItem ? null : this.selectedItem;
             this.selectedIndex = this.selectedItem == null ? null : this.selectedIndex;
-            this.inventaire = this.inventaire.slice(this.inventaire.indexOf(element,1));
-          };
+          } else {
+            new_inventaire.push(element);
+          }
+          this.inventaire = new_inventaire;
         });
       };
     },

@@ -21,7 +21,13 @@
 
     <div id="interface">
 
-        <div id="carte" ref="carte"></div>
+        <div id="carte" ref="carte">
+            <div id="nav">
+                <img id="pause" src="images/pause.png" alt="">
+                <p id="temps">{{duree}}</p>
+            </div>
+            
+        </div>
 
         <div id="inventaire">
             
