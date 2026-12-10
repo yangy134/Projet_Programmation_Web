@@ -9,17 +9,17 @@ html,body{
 
 #interface {
     z-index: 1;
-    margin: 200px auto; 
+    margin: 150px auto; 
 
-    width: 650px;
-    height: 750px;
+    width: calc(60%);
+    height: calc(100% - 150px);
     position: relative;
     
     overflow: hidden;
 
     display: grid;
-    grid-template-columns: 1fr 22%;
-    grid-template-rows: 1fr 20%;
+    grid-template-columns: 1fr 100px;
+    grid-template-rows: 1fr 150px;
 
     border: 4px solid rgb(87, 45, 12);
 }
@@ -67,6 +67,7 @@ p {
     margin-right: 10px;
     background: url(../images/indications_txt.PNG);
     padding: 10px;
+    font-size: clamp(12px, 1.5vw, 20px);
 }
 
 #inventaire {

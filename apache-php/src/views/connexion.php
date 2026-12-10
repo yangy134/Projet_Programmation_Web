@@ -13,7 +13,7 @@
 <body>
     <header>
         <nav>
-            <a href="../src/">
+            <a href="/">
                 <img src="images/Logo-escapegame-blanc.png" alt="logo de l'escape game">
             </a>
             <ul>
@@ -25,13 +25,13 @@
                     };
                     if (isset($_SESSION['user'])) { 
                     ?>
-                        <form action="../src/connexion">
+                        <form action="/connexion">
                             <button type="submit"> Bonjour <?php echo $_SESSION['user'] ?> </button>
                         </form> 
                     <?
                     } else { 
                     ?> 
-                    <form action="../src/connexion">
+                    <form action="/connexion">
                         <button type="submit">Se connecter</button>
                     </form>
                     <?
@@ -46,13 +46,13 @@
             };
             if (isset($_SESSION['user'])) { 
             ?>
-                <form action="../src/deconnexion">
+                <form action="/deconnexion">
                     <button type="submit"> Se déconnecter </button>
                 </form> 
             <?
             } else { 
             ?> 
-            <form action="../src/" method=post>
+            <form action="/tentative_connexion" method=post>
                 <label>Ton nom: <input type="text" name="user"></label><br>
                 <label>Ton mot de passe: <input type="password" name="pass" ></label><br>
                 <button>Envoyer</button>
@@ -60,6 +60,10 @@
             <?
             } 
         ?>
+        <p>Pas encore inscrit ?</p>
+        <form action="/inscription">
+            <button>Inscris-toi !</button>
+        </form>
     </div>
     <p>bonsoir world!!</p>
 </body>

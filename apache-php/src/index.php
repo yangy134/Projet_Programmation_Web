@@ -4,7 +4,7 @@ session_start();
 
 require 'flight/autoload.php';
 
-/*
+
 
 Flight::set('flight.handle_errors', false);
 
@@ -17,7 +17,9 @@ $mdp = "postgres";
 $conn_string = "host={$host} port = {$port} dbname = {$dbname} user = {$user} password = {$mdp}";
 $conn = pg_connect($conn_string);
 
-Flight::set("db",$conn);*/
+
+
+Flight::set("db",$conn);
 
 //Les routes !!
 
@@ -25,8 +27,44 @@ Flight::route('/', function () {
     Flight::render('accueil');
 });
 
-Flight::route('POST /', function () {
+Flight::route('POST /inscrit', function () {
+    $db = Flight::get("db");
+    // On enregistre l'élément créé dans la BDD
+    if (isset($_POST['user']) and isset($_POST['pass'])) {
+
+        $user = $_POST['user'];
+        $pass = $_POST['pass'];
+
+        $sql = "INSERT INTO joueur (pseudo, mdp, nv1_fini, nv1_score, nv2_fini, nv2_score, nv3_fini, nv3_score, nv4_fini, nv4_score) 
+        VALUES ($1, $2, false, 0, false, 0, false, 0, false, 0)";
+
+        $result = pg_query_params($db, $sql, array($user, $pass));
+    } 
     Flight::render('accueil');
+});
+
+Flight::route('POST /tentative_connexion', function () {
+    $db = Flight::get("db");
+    // On regarde si le pseudo et le mot de passe sont bien dans la BDD
+    $user = $_POST['user'];
+    $pass = $_POST['pass']; 
+
+    $sql = "SELECT * FROM joueur WHERE pseudo = $1 AND mdp = $2";
+    $result = pg_query_params($db, $sql, array($user, $pass));
+    if ($result && pg_num_rows($result)){
+        // S'il existe bien un élément, tout va bien
+        Flight::render('accueil');
+    } else{
+        // Sinon on refuse la connexion
+        $_POST['user'] = null;
+        $_POST['pass'] = null;
+        echo "<script>
+            alert('Pseudo ou mot de passe incorrect!');
+            window.location.href = 'connexion';
+            </script>";
+        Flight::render('connexion');
+    }
+    mysqli_stmt_close($requete);
 });
 
 // Gestion des connexions
@@ -40,6 +78,10 @@ Flight::route('/deconnexion', function () {
         $_SESSION['user'] = null;
     } 
     Flight::redirect('/');
+});
+
+Flight::route('/inscription', function () {
+    Flight::render('inscription');
 });
 
 

@@ -25,7 +25,7 @@
 
     <header>
         <nav>
-            <a href="../src/">
+            <a href="/">
                 <img src="images/Logo-escapegame-blanc.png" alt="logo de l'escape game">
             </a>
             <ul>
@@ -37,13 +37,13 @@
                 };
                 if (isset($_SESSION['user'])) { 
                 ?>
-                    <form action="../src/connexion">
+                    <form action="/connexion">
                         <button type="submit"> Bonjour <?php echo $_SESSION['user'] ?> </button>
                     </form> 
                 <?
                 } else { 
                 ?> 
-                <form action="../src/connexion">
+                <form action="/connexion">
                     <button type="submit">Se connecter</button>
                 </form>
                 <?
