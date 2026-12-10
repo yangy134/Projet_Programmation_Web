@@ -6,20 +6,22 @@ html,body{
     height:100vh;
 }
 
-body {
-    margin : 0;
-}
 
 #interface {
-    width: auto;
-    height: 100vh;
+    z-index: 1;
+    margin: 200px auto; 
+
+    width: 650px;
+    height: 750px;
+    position: relative;
     
     overflow: hidden;
-    margin: auto;
 
     display: grid;
-    grid-template-columns: 1fr 200px;
-    grid-template-rows: 800px 1fr;
+    grid-template-columns: 1fr 22%;
+    grid-template-rows: 1fr 20%;
+
+    border: 4px solid rgb(87, 45, 12);
 }
 
 #carte {
@@ -27,10 +29,10 @@ body {
     cursor: default;
 }
 
-#nav {
+#navi {
+    z-index: 2;
     position: absolute;
     top: 0; left: 0;
-    z-index: 100;
     background: url('../images/indications.PNG');
     border : ridge;
     border-color: rgb(136, 93, 0);
@@ -68,10 +70,11 @@ p {
 }
 
 #inventaire {
-    background-color: rgb(56, 56, 56);
-    grid-area: 1/2/1/2;
+    background-color: rgb(204, 179, 146);
+    border: 2px solid rgb(136, 93, 0);
+
     display: grid;
-    grid-template-rows: repeat(4, 25%);
+    grid-template-rows: repeat(4, 1fr);
     min-height: 0; /* évite que la grille déborde */
 }
 
@@ -90,7 +93,7 @@ p {
 }
 
 .item:hover {
-    background-color: #757575;
+    background-color: rgb(231, 219, 196);
 }
 
 .item.selected {

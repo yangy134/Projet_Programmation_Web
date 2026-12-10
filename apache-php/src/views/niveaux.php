@@ -13,7 +13,7 @@
 <body>
     <header>
         <nav>
-            <a href="/">
+            <a href="../src/">
                 <img src="images/Logo-escapegame-blanc.png" alt="logo de l'escape game">
             </a>
             <ul>
@@ -28,7 +28,7 @@
         <h1>Choisis ton niveau !</h1>
         <div class="choix_niveaux">
 
-            <a class="niveau" href="/niveau1">
+            <a class="niveau" href="../src/niveau1">
                 <img src="https://s3.travel-cdn.net/pictures/22891/raw_edited.jpg?rev=7" alt="">
                 <p> Niveau 1: Un braquage trop facile ...</p>
                 <p> Score: 0 </p>

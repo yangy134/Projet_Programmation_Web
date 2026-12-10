@@ -13,13 +13,13 @@
 <body>
     <header>
         <nav>
-            <a href="/">
+            <a href="../src/">
                 <img src="images/Logo-escapegame-blanc.png" alt="logo de l'escape game">
             </a>
             <ul>
                 <li>La meilleure escape game du monde!!!</li>
             </ul>
-            <form action="/connexion" method="get">
+            <form action="../src/connexion" method="get">
                 <button type="submit">Se connecter</button>
             </form>
         </nav>
@@ -27,7 +27,7 @@
     <div class="contenu">
         <h1>Salut à toi jeune voleur !</h1>
         <div class="menu_jeu">
-            <a href="/niveaux">
+            <a href="../src/niveaux">
                 <div id='imageVoleur'></div>
             </a>
         </div>

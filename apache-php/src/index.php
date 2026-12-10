@@ -4,6 +4,8 @@ session_start();
 
 require 'flight/autoload.php';
 
+/*
+
 Flight::set('flight.handle_errors', false);
 
 $host = "db";
@@ -15,7 +17,7 @@ $mdp = "postgres";
 $conn_string = "host={$host} port = {$port} dbname = {$dbname} user = {$user} password = {$mdp}";
 $conn = pg_connect($conn_string);
 
-Flight::set("db",$conn);
+Flight::set("db",$conn);*/
 
 //Les routes !!
 

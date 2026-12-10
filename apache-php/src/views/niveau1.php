@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GamePage</title>
+    <link rel="stylesheet" href="assets/style_navigation.css">
     <link rel="stylesheet" href="assets/style_niveau1.css">
     <link rel="stylesheet" 
           href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -15,14 +16,31 @@
     <script src="https://cdn.jsdelivr.net/npm/vue"></script>
     <link rel="stylesheet" href="https://unpkg.com/ol/ol.css">
     <script src="https://unpkg.com/ol/dist/ol.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mogra&display=swap" rel="stylesheet">
     
 </head>
 <body>
 
+    <header>
+        <nav>
+            <a href="../src/">
+                <img src="images/Logo-escapegame-blanc.png" alt="logo de l'escape game">
+            </a>
+            <ul>
+                <li>La meilleure escape game du monde!!!</li>
+            </ul>
+            <form action="../src/connexion" method="get">
+                <button type="submit">Se connecter</button>
+            </form>
+        </nav>
+    </header>
+
     <div id="interface">
 
         <div id="carte" ref="carte">
-            <div id="nav">
+            <div id="navi">
                 <img id="pause" src="images/pause.png" alt="">
                 <p id="temps">{{duree}}</p>
             </div>
