@@ -117,7 +117,7 @@ let interface = Vue.createApp({
               minZoom: result.minzoom,
             });
             // On ajoute les layers des items à la carte sauf si c'est un itam final, sinon on le met dans le layerGroup itemFinal
-            if (result.type=='final') {
+            if (result.type=='cache') {
               this.ItemFinal.getLayers().push(marker);
             } else {
               this.myItems.getLayers().push(marker);
@@ -149,7 +149,10 @@ let interface = Vue.createApp({
       if (this.IsInInventaire(name)){
         this.inventaire.forEach(element => {
           if (element.get("jason").name==name) {
-            this.inventaire.remove(element);
+            
+            this.selectedItem = name == this.selectedItem ? null : this.selectedItem;
+            this.selectedIndex = this.selectedItem == null ? null : this.selectedIndex;
+            this.inventaire = this.inventaire.slice(this.inventaire.indexOf(element,1));
           };
         });
       };
@@ -172,12 +175,7 @@ let interface = Vue.createApp({
     },
 
     IsInInventaire(name) {
-      this.inventaire.forEach(element => {
-        if (element!=null && element.get("jason").name==name) {
-          return true;
-        };
-        return false;
-      });
+      return this.inventaire.some(element => element != null && element.get("jason").name==name);
     }
 
   },

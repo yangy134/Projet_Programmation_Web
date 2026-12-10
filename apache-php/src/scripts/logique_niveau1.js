@@ -1,7 +1,6 @@
 let map = interface.map;
 
 map.on("click", function (evt) {
-  console.log(map.getView().getZoom());
 
   map.forEachFeatureAtPixel(evt.pixel, function (feature) {
     let json = feature.get("jason");
@@ -41,11 +40,26 @@ map.on("click", function (evt) {
         alert('Nope');
       }
     }
+
     // Si on est sur la vitre et qu'il faut placer le camion et qu'on a sélectionné le camion 
     else if (json != null && json.name == "vitre" && interface.selectedItem=='monte_charge' && interface.IsInInventaire('disqueuse')) {
+        interface.retirer_de_inventaire('monte_charge');
         alert('Il faut casser la vitre avec la disqueuse maintenant, VIIIIITE');
         interface.set_objectif('Briser la vitre avec la disqueuse');
-        
+    }
+
+    // Si on est sur la vitre et qu'il faut placer la disqueuse
+    else if (json != null && json.name == "vitre" && interface.selectedItem=='disqueuse' && interface.get_objectif()=='Briser la vitre avec la disqueuse') {
+        interface.retirer_de_inventaire('disqueuse');
+        interface.map.addLayer(interface.ItemFinal);
+        alert('Récupère le joyaux VIIIIIIIITE !!!!!');
+        interface.set_objectif('Voler les joyaux');
+    }
+
+    // Si on est sur les joyaux alors c'est gagné
+    else if (json != null && json.name == "joyaux") {
+        alert('Gagné !!!!');
+        window.location.replace("http://localhost:1234");
     }
   });
 });
