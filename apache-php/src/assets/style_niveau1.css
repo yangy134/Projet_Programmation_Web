@@ -1,4 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
+
 html,body{
+    font-family: "IBM Plex Mono";
     width:100vw;
     height:100vh;
 }
@@ -12,8 +15,6 @@ body {
     height: 100vh;
     
     overflow: hidden;
-    border-left: solid;
-    border-right: solid;
     margin: auto;
 
     display: grid;
@@ -23,23 +24,24 @@ body {
 
 #carte {
     grid-area : 1/1/1/1;
-    border-top: solid;
     cursor: default;
 }
 
-
 #indications {
-    background-color: rgb(119, 103, 30);
+    background: url(../images/indications.png);
     grid-column: 1/3;
     grid-row:2;
-    border-top: solid;
-    border-bottom: solid;
-    border-color: black;
+    border : ridge;
+    border-color: rgb(136, 93, 0);
     animation: typing 2s steps(22), blink .5s step-end infinite alternate;
 }
 
-
-    
+p {
+    margin-left: 10px;
+    margin-right: 10px;
+    background: url(../images/indications_txt.PNG);
+    padding: 10px;
+}
 
 #inventaire {
     background-color: rgb(56, 56, 56);
@@ -52,6 +54,7 @@ body {
 .item {
     border-top: solid;
     border-left: solid;
+    border-right: solid;
     cursor: pointer;
     transition: background-color 0.15s, box-shadow 0.15s;
 }

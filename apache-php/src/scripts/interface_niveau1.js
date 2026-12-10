@@ -7,6 +7,8 @@ let interface = Vue.createApp({
       inventaire: [],
       selectedIndex: null,
       selectedItem: null,
+      objectif: '',
+      quete: '',
     };
   },
 
@@ -15,6 +17,10 @@ let interface = Vue.createApp({
     // On crée la carte
     this.initCarte();
     this.plot_item();
+    let quete = 'Voler les joyaux de la couronne'
+    this.set_quete(quete);
+    let objectif = 'Retrouve le complice qui a le code du garage à la fontaine de Châtelet-Les Halles'
+    this.set_objectif(objectif);
   },
 
   // Avant de quitter l'app on efface la carte
@@ -23,9 +29,22 @@ let interface = Vue.createApp({
   },
 
   methods: {
-    // --------------------------
-    // Initialisation de la carte
-    // --------------------------
+    set_quete(quete) {
+      this.quete = quete;
+    },
+
+    get_quete() {
+      return this.quete;
+    },
+
+    set_objectif(obj) {
+      this.objectif = obj;
+    },
+
+    get_objectif() {
+      return this.objectif;
+    },
+
     initCarte() {
 
       // Première position d'affichage et de zoom de la carte
@@ -98,7 +117,7 @@ let interface = Vue.createApp({
               minZoom: result.minzoom,
             });
             // On ajoute les layers des items à la carte sauf si c'est un itam final, sinon on le met dans le layerGroup itemFinal
-            if (result.type=='final') {
+            if (result.type=='cache') {
               this.ItemFinal.getLayers().push(marker);
             } else {
               this.myItems.getLayers().push(marker);
@@ -126,6 +145,19 @@ let interface = Vue.createApp({
       this.inventaire.push(feature);
     },
 
+    retirer_de_inventaire(name) {
+      if (this.IsInInventaire(name)){
+        this.inventaire.forEach(element => {
+          if (element.get("jason").name==name) {
+            
+            this.selectedItem = name == this.selectedItem ? null : this.selectedItem;
+            this.selectedIndex = this.selectedItem == null ? null : this.selectedIndex;
+            this.inventaire = this.inventaire.slice(this.inventaire.indexOf(element,1));
+          };
+        });
+      };
+    },
+
     get_inventaire() {
       let my_inventaire = this.inventaire.slice();
       if (this.inventaire.length < 4) {
@@ -139,8 +171,13 @@ let interface = Vue.createApp({
     selectItem(i) {
       if (this.get_inventaire()[i] === null) return; // slot vide : on ignore
         this.selectedIndex = this.selectedIndex === i ? null : i;
-        this.selectedItem = this.selectedItem === this.inventaire[i].get("jason").nom ? null : this.inventaire[i].get("jason").nom;
+        this.selectedItem = this.selectedItem === this.inventaire[i].get("jason").name ? null : this.inventaire[i].get("jason").name;
     },
+
+    IsInInventaire(name) {
+      return this.inventaire.some(element => element != null && element.get("jason").name==name);
+    }
+
   },
 }).mount("#interface");
 
