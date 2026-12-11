@@ -1,6 +1,9 @@
 
 /* style de la page d'accueil*/
 
+
+/* style de base*/
+
 @keyframes txt_flottant {
     0%       { transform: translateY(0.5em); }
     50%      { transform: translateY(-0.2em); }
@@ -23,9 +26,10 @@ h1{
 
 }
 
+/* gestion de l'icone du voleur*/
 
 #imageVoleur {
-    background: url(../images/voleur.png);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../images/voleur.png);
     margin-top: 0px;
     width: 600px;
     height: 400px;
@@ -33,6 +37,46 @@ h1{
 }
 
 #imageVoleur:hover {
-    background: url(../images/voleur_prit.png);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../images/voleur_prit.png);
     transform: scale(1.1);
+}
+
+#texteJouer{
+    position: absolute;
+    text-align: center;
+    z-index: 100;
+
+    color: white;
+    font-size: 50px;
+    font-family: "Mogra", system-ui;
+}
+
+
+.imageVoleur::after {
+  content: ""; 
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Gestion en petit écran */
+
+@media (max-width: 700px){
+    /* gestion des images */
+    #imageVoleur{
+        width: 400px;
+        height: 264px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+    #imageVoleur:hover{
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+    /* gestion des textes */
+    h1{
+       font-size: 30px; 
+    }
 }

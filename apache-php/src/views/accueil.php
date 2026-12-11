@@ -44,8 +44,10 @@
     <div class="contenu">
         <h1>Salut à toi jeune voleur !</h1>
         <div class="menu_jeu">
-            <a href="/niveaux">
-                <div id='imageVoleur'></div>
+            <a class="jouer" href="/niveaux">
+                <div id='imageVoleur'>
+                    <p id='texteJouer'>Jouer</p>
+                </div>
             </a>
         </div>
     </div>
