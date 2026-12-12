@@ -96,7 +96,7 @@ let interface = Vue.createApp({
 
     plot_item() {
       if (!this.initialisation) {
-        fetch("/api/objets/niveau1")
+        fetch("/api/objets/niveau2")
         .then((resultHTTP) =>{
           return resultHTTP.json();
         })
@@ -188,6 +188,9 @@ let interface = Vue.createApp({
 }).mount("#interface");
 
 
+
+
+// Mesure du temps dans le jeu
 function mesurerTemps() {
     let minutes = String(Math.floor(interface.sec / 60));
     let seconds = String(interface.sec - minutes * 60);
