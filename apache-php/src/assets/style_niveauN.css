@@ -66,11 +66,11 @@ body {
     border-color: rgb(136, 93, 0);
 }
 
-p {
+#indications p {
     margin-left: 10px;
     margin-right: 10px;
     background: url(../images/indications_txt.PNG);
-    padding: 10px;
+    padding: auto;
     font-size: clamp(12px, 1.5vw, 20px);
 }
 
@@ -111,4 +111,3 @@ p {
 .ol-zoom {
     margin-top: 10%;
 }
-
