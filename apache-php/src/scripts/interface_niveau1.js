@@ -10,7 +10,8 @@ let interface = Vue.createApp({
       objectif: '',
       quete: '',
       score_malus: null,
-      duree: '0s',
+      duree: '...',
+      sec: 0,
     };
   },
 
@@ -185,27 +186,3 @@ let interface = Vue.createApp({
 
   },
 }).mount("#interface");
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

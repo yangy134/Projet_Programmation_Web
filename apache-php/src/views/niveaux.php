@@ -34,24 +34,26 @@
                 <p> Score: 0 </p>
             </a>
 
+            <a class="niveau" href="/niveau2">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzFi-nk2lY_0v0VLsGGqKs1Oq007F6OMAutec863rYbw&s" alt="">
+                <p> Niveau 2: Enchanté, moi c'est Chirac ! </p>
+                <p> Score: 0 </p>
+            </a>
+
+
             <a class="niveau">
                 <img src="https://cdn.generationvoyage.fr/2025/02/Entree-du-Temple-de-Louxor-au-coucher-de-soleil-en-Egypte.jpeg" alt="">
-                <p> Niveau 2: Ces trucs pointus là ? </p>
+                <p> Niveau 3: Ces trucs pointus là ? </p>
                 <p> Score: 0 </p>
             </a>
 
             <a class="niveau">
                 <img src="https://media.vanityfair.fr/photos/60d34cccb8495767dcde9498/1:1/w_630,h_630,c_limit/vf_titanicrevelationsslider_5972.jpeg" alt="">
-                <p> Niveau 3: Jack ! Je vole !</p>
+                <p> Niveau 4: Jack ! Je vole !</p>
                 <p> Score: 0 </p>
             </a>
 
-            <a class="niveau">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzFi-nk2lY_0v0VLsGGqKs1Oq007F6OMAutec863rYbw&s" alt="">
-                <p> Niveau 4: Enchanté, moi c'est Chirac ! </p>
-                <p> Score: 0 </p>
-            </a>
-
+            
         </div>
     </div>
 </body>

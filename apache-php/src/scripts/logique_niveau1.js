@@ -17,7 +17,6 @@ map.on("click", function (evt) {
 
     // Si c'est un code, quand on lique dessus on affiche le code
     else if (json != null && json.type == "code") {
-      console.log(json.valeur);
       alert('Voici le code du garage : '+json.valeur+"\nRetrouve le camion à l'Ouest de la Grande Brûlée");
       interface.set_objectif("Récupère le camion à l'Ouest de la Grande Brûlée");
     }
@@ -63,3 +62,14 @@ map.on("click", function (evt) {
     }
   });
 });
+
+function mesurerTemps() {
+    let minutes = String(Math.floor(interface.sec / 60));
+    let seconds = String(interface.sec - minutes * 60);
+    minutes = minutes.length == 1 ? '0' + minutes : minutes;
+    seconds = seconds.length == 1 ? '0' + seconds : seconds;
+    interface.duree = minutes + ':' + seconds;
+    interface.sec += 1;
+}
+
+setInterval(mesurerTemps,1000)
