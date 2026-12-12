@@ -93,16 +93,16 @@ Flight::route('/niveau1', function () {
 });
 
 
-Flight::route('GET /api/objets/niveau1', function () {
+Flight::route('GET /api/objets/niveau@N', function (string $N) {
     $db = Flight::get("db");
-    $result = pg_query($db, "SELECT id,name,type,valeur,path,ST_X(position::geometry) as lat, ST_Y(position::geometry) as long,minZoom FROM objets WHERE niveau=1");
+    $result = pg_query($db, "SELECT id,name,type,valeur,path,ST_X(position::geometry) as lat, ST_Y(position::geometry) as long,minZoom FROM objets WHERE niveau=".$N);
     $objets = pg_fetch_all($result);
     Flight::json($objets);
 });
 
-Flight::route("GET /api/objets/niveau1/@N", function (string $N) {
+Flight::route("GET /api/objets/niveau@N/@n", function (string $N, string $n) {
     $db = Flight::get("db");
-    $result = pg_query($db, "SELECT id,name,type,valeur,path,ST_X(position::geometry) as lat, ST_Y(position::geometry) as long,minZoom FROM objets WHERE niveau=1 AND id=".$N);
+    $result = pg_query($db, "SELECT id,name,type,valeur,path,ST_X(position::geometry) as lat, ST_Y(position::geometry) as long,minZoom FROM objets WHERE niveau=1 AND id=".$n);
     $objets = pg_fetch_all($result);
     Flight::json($objets);
 });
