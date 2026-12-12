@@ -2,17 +2,21 @@
 
 html,body{
     font-family: "IBM Plex Mono";
-    width:100vw;
-    height:100vh;
+    height:100%;
+    margin: 0;
 }
 
+body {
+    padding-top: 70px;
+    overflow: hidden;
+}
 
 #interface {
     z-index: 1;
-    margin: 150px auto; 
+    margin: 0 auto; 
 
-    width: calc(60%);
-    height: calc(100% - 150px);
+    width: 60%;
+    height: calc(100vh - 70px);
     position: relative;
     
     overflow: hidden;
