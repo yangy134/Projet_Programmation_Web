@@ -28,7 +28,15 @@ h1{
 
 /* gestion de l'icone du voleur*/
 
+.jouer{
+    text-decoration: none;
+}
+
 #imageVoleur {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../images/voleur.png);
     margin-top: 0px;
     width: 600px;
@@ -42,13 +50,12 @@ h1{
 }
 
 #texteJouer{
-    position: absolute;
     text-align: center;
     z-index: 100;
-
     color: white;
     font-size: 50px;
     font-family: "Mogra", system-ui;
+    margin: 0;
 }
 
 
@@ -66,12 +73,12 @@ h1{
     #imageVoleur{
         width: 400px;
         height: 264px;
-        background-size: contain;
+        background-size: cover;
         background-repeat: no-repeat;
         background-position: center;
     }
     #imageVoleur:hover{
-        background-size: contain;
+        background-size: cover;
         background-repeat: no-repeat;
         background-position: center;
     }
