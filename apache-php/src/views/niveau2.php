@@ -6,6 +6,7 @@
     <title>GamePage</title>
     <link rel="stylesheet" href="assets/style_navigation.css">
     <link rel="stylesheet" href="assets/style_niveauN.css">
+    <link rel="stylesheet" href="assets/style_niveau2.css">
     <link rel="stylesheet" 
           href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
           integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
@@ -55,6 +56,7 @@
     <div id="interface">
 
         <div id="carte" ref="carte">
+            <img v-if="selectedItem=='carte_indice'" id="carte19" src="images/carte19.png" alt="">
             <div id="navi">
                 <img id="pause" src="images/pause.png" alt="">
                 <p id="temps">{{duree}}</p>

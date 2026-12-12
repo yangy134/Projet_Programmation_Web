@@ -1,0 +1,16 @@
+<layer>
+  <name>contours_reg</name>
+  <id>LayerInfoImpl-7f1a54c0:1a26a2c8af9:-7ff1</id>
+  <type>VECTOR</type>
+  <defaultStyle>
+    <id>StyleInfoImpl-7f1a54c0:1a26a2c8af9:-7fff</id>
+  </defaultStyle>
+  <resource class="featureType">
+    <id>FeatureTypeInfoImpl-7f1a54c0:1a26a2c8af9:-7ff2</id>
+  </resource>
+  <attribution>
+    <logoWidth>0</logoWidth>
+    <logoHeight>0</logoHeight>
+  </attribution>
+  <dateCreated>2026-12-12 13:00:17.677 UTC</dateCreated>
+</layer>
