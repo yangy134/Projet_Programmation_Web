@@ -10,7 +10,8 @@ let interface = Vue.createApp({
       objectif: '',
       quete: '',
       score_malus: null,
-      duree: '0s',
+      duree: '...',
+      sec: 0,
     };
   },
 
@@ -187,25 +188,13 @@ let interface = Vue.createApp({
 }).mount("#interface");
 
 
+function mesurerTemps() {
+    let minutes = String(Math.floor(interface.sec / 60));
+    let seconds = String(interface.sec - minutes * 60);
+    minutes = minutes.length == 1 ? '0' + minutes : minutes;
+    seconds = seconds.length == 1 ? '0' + seconds : seconds;
+    interface.duree = minutes + ':' + seconds;
+    interface.sec += 1;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+setInterval(mesurerTemps,1000)
