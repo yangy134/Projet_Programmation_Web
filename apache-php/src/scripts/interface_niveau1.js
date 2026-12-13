@@ -12,6 +12,7 @@ let interface = Vue.createApp({
       score_malus: null,
       duree: '...',
       sec: 0,
+      is_heatmap: false,
     };
   },
 
@@ -92,6 +93,16 @@ let interface = Vue.createApp({
         layers: [],
       });
       this.map.addLayer(this.myItems);
+
+      this.heatmapLayer = new ol.layer.Tile({
+        source : new ol.source.TileWMS({
+          url : 'http://localhost:8080/geoserver/wms',
+          params: {
+            LAYERS: 'projetweb:objets',
+            CQL_FILTER: "niveau==1",
+          },
+        }),
+      });
     },
 
     plot_item() {
@@ -182,7 +193,19 @@ let interface = Vue.createApp({
 
     IsInInventaire(name) {
       return this.inventaire.some(element => element != null && element.get("jason").name==name);
-    }
+    },
+
+    HeatMap() {
+      if (this.is_heatmap==false) {
+        console.log('Affiche la heatmap');
+        this.map.addLayer(this.heatmapLayer);
+        this.is_heatmap = true;
+      } else {
+        console.log('Enleve la heatmap');
+        this.map.removeLayer(this.heatmapLayer);
+        this.is_heatmap = false;
+      }
+    },    
 
   },
 }).mount("#interface");

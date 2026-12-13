@@ -56,7 +56,7 @@
 
         <div id="carte" ref="carte">
             <div id="navi">
-                <img id="pause" src="images/pause.png" alt="">
+                <img id="pause" src="images/pause.png" alt="" @click="HeatMap()">
                 <p id="temps">{{duree}}</p>
             </div>
             
