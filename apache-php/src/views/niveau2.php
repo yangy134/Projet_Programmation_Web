@@ -58,7 +58,7 @@
         <div id="carte" ref="carte">
             <img v-if="selectedItem=='carte_indice'" id="carte19" src="images/carte19.png" alt="">
             <div id="navi">
-                <img id="pause" src="images/pause.png" alt="">
+                <img id="pause" src="images/pause.png" alt="" @click="HeatMap()">
                 <p id="temps">{{duree}}</p>
             </div>
             
