@@ -66,6 +66,49 @@ h1{
   background-color: rgba(0, 0, 0, 0.5);
 }
 
+/* Style du hall of fame */
+
+.hall_of_fame{
+    background-color: rgb(94, 72, 31);
+
+    font-family: "Mogra", system-ui;
+    color: rgb(255, 255, 255);
+
+    position: relative;
+    width: fit-content;
+    padding-right: 50px;
+    padding-left: 50px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: 50px;
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+.hall_of_fame ul{
+    display: flex;
+    flex-direction: column;
+
+    background-color: rgb(251, 248, 244);
+    padding: 15px;
+    border-radius: 5px;
+    gap: 10px;
+
+    text-align: left;
+}
+
+.hall_of_fame ul li{
+    list-style: none;
+    color: black;
+}
+
+.hall_of_fame ul li:not(:last-child) {
+    border-bottom: 2px solid rgb(94, 72, 31); /* Épaisseur, style et couleur de la ligne */       /* Espace AU-DESSUS de la ligne de séparation */
+    padding-bottom: 10px;
+}
+
+
 /* Gestion en petit écran */
 
 @media (max-width: 700px){

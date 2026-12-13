@@ -24,7 +24,12 @@ Flight::set("db",$conn);
 //Les routes !!
 
 Flight::route('/', function () {
-    Flight::render('accueil');
+    // Récupère le hall of fame
+    $db = Flight::get("db");
+    $sql = "SELECT pseudo, (nv1_score + nv2_score + nv3_score + nv4_score) AS score FROM joueur ORDER BY score DESC LIMIT 5";
+    $result = pg_query($db, $sql);
+    $hallOfFame = pg_fetch_all($result);
+    Flight::render('accueil', ['hallOfFame' => $hallOfFame]);
 });
 
 Flight::route('POST /inscrit', function () {
@@ -40,7 +45,7 @@ Flight::route('POST /inscrit', function () {
 
         $result = pg_query_params($db, $sql, array($user, $pass));
     } 
-    Flight::render('accueil');
+    Flight::redirect('/');
 });
 
 Flight::route('POST /tentative_connexion', function () {
@@ -52,8 +57,10 @@ Flight::route('POST /tentative_connexion', function () {
     $sql = "SELECT * FROM joueur WHERE pseudo = $1 AND mdp = $2";
     $result = pg_query_params($db, $sql, array($user, $pass));
     if ($result && pg_num_rows($result)){
+        $_SESSION['user'] = $user;
+        $_SESSION['pass'] = $pass;
         // S'il existe bien un élément, tout va bien
-        Flight::render('accueil');
+        Flight::redirect('/');
     } else{
         // Sinon on refuse la connexion
         $_POST['user'] = null;

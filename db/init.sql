@@ -21,6 +21,14 @@ CREATE TABLE joueur (
     nv4_score integer
 );
 
+-- Valeurs tests pour hall of Fame
+INSERT INTO joueur (pseudo, mdp, nv1_fini, nv1_score, nv2_fini, nv2_score, nv3_fini, nv3_score, nv4_fini, nv4_score) VALUES
+('le premier', 'abc', true, 50, true, 50, true, 50, true, 50),
+('le deuxième', 'abcd', true, 40, true, 40, true, 40, true, 40),
+('le troisième', 'parisbrest', true, 30, true, 30, false, 0, false, 0),
+('le quatrieme', 'colibri', true, 40, false, 0, false, 0, false, 0),
+('le loser', 'nul', true, 10, false, 0, false, 0, false, 0);
+
 -- Insérer des données exemples
 INSERT INTO points (name, geom) VALUES
 ('Paris', ST_SetSRID(ST_MakePoint(2.3522, 48.8566), 4326)),

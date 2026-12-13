@@ -42,7 +42,9 @@
     </header>
 
     <div class="contenu">
+
         <h1>Salut à toi jeune voleur !</h1>
+
         <div class="menu_jeu">
             <a class="jouer" href="/niveaux">
                 <div id='imageVoleur'>
@@ -50,6 +52,23 @@
                 </div>
             </a>
         </div>
+
+        <div class="hall_of_fame">
+            <h2> Hall of fame ! </h2>
+            <p>All time</p>
+            <?php if (!empty($hallOfFame)) : ?>
+                <ul>
+                    <?php foreach ($hallOfFame as $joueur) : ?>
+                        <li>
+                            <?= htmlspecialchars($joueur['pseudo']) ?> : <?= htmlspecialchars($joueur['score']) ?> points
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else : ?>
+                <p> Aucun score enregistré ! </p>
+            <?php endif; ?>
+        </div>
+
     </div>
 </body>
 </html>
