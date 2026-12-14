@@ -11,9 +11,9 @@ map.on("click", function (evt) {
       interface.placer_dans_inventaire(feature);
 
       if (json.name == 'carte_indice') {
-        interface.dialogTxt = 'Voici une drôle de carte, pour trouver à quoi correspond ce point je te conseille de prendre du recul'
+        interface.dialogTxt = 'Voici une drôle de carte, regarde là et trouve à quoi correspond ce point. Je te conseille de prendre du recul'
         document.getElementById("dialog").showModal();
-        interface.set_objectif('Trouver à quoi correspond la carte: prendre du recul');
+        interface.set_objectif('Trouver à quoi correspond la carte: prendre du recul (utilise p et m pour le zoom précis)');
       }
 
     } 
@@ -42,10 +42,10 @@ interface.map.addLayer(layerRegions);
 // CLiquer sur m et p pour zoom précisemment (m et p)
 document.addEventListener('keydown', (evt) => {
   if (evt.key=='p') {
-    map.getView().setZoom(map.getView().getZoom() + 0.05);
+    map.getView().setZoom(map.getView().getZoom() + 0.02);
   };
   if (evt.key=='m') {
-    map.getView().setZoom(map.getView().getZoom() - 0.05);
+    map.getView().setZoom(map.getView().getZoom() - 0.02);
   };
 }, true)
 
