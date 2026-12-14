@@ -102,7 +102,18 @@ Flight::route('/inscription', function () {
 
 
 Flight::route('/niveaux', function () {
-    Flight::render('niveaux');
+    // On récupère les score si un joueur est connecté
+    if (isset($_SESSION['user'])) { 
+        // On récupère le score du joueur
+        $db = Flight::get("db");
+        $user = $_SESSION['user'];
+        $sql = "SELECT nv1_score, nv2_score, nv3_score, nv4_score FROM joueur WHERE $1 = pseudo LIMIT 1";
+        $result = pg_query_params($db, $sql, array($user));
+        $scores_niveaux = pg_fetch_all($result);
+        Flight::render('niveaux', ['scores_niveaux' => $scores_niveaux]);
+    } else{
+        Flight::render('niveaux');
+    }; 
 });
 
 Flight::route('/niveau@N', function (string $N) {
