@@ -19,7 +19,8 @@
 }
 
 h1{
-    padding: 100px;
+    margin-top: 150px;
+    margin-bottom: 100px; 
     font-size: 50px;
     font-family: "Mogra", system-ui;
     animation: txt_flottant 2s ease-in-out infinite;
@@ -42,6 +43,9 @@ h1{
     width: 600px;
     height: 400px;
     transition: transform 0.3s ease;
+
+    border-radius: 15px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.871);
 }
 
 #imageVoleur:hover {
@@ -63,16 +67,17 @@ h1{
   content: ""; 
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.495);
 }
 
 /* Style du hall of fame */
 
 .hall_of_fame{
-    background-color: rgb(94, 72, 31);
+    background-color: rgba(55, 40, 10, 0.804);
 
     font-family: "Mogra", system-ui;
     color: rgb(255, 255, 255);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.871);
 
     position: relative;
     width: fit-content;
@@ -103,9 +108,21 @@ h1{
     color: black;
 }
 
+.hall_of_fame ul .connecte{
+    list-style: none;
+    color: rgb(181, 0, 0);
+}
+
 .hall_of_fame ul li:not(:last-child) {
     border-bottom: 2px solid rgb(94, 72, 31); /* Épaisseur, style et couleur de la ligne */       /* Espace AU-DESSUS de la ligne de séparation */
     padding-bottom: 10px;
+}
+
+#score_joueur{
+    background-color: rgb(227, 209, 169);
+    color: rgb(0, 0, 0);
+    padding: 15px;
+    border-radius: 5px;
 }
 
 

@@ -56,10 +56,11 @@
         <div class="hall_of_fame">
             <h2> Hall of fame ! </h2>
             <p>All time</p>
+            <?php if (!empty($score_joueur)) :  ?> <p id="score_joueur"> Votre score : <?= htmlspecialchars($score_joueur[0]['score']) ?> points </p> <?php endif; ?> 
             <?php if (!empty($hallOfFame)) : ?>
                 <ul>
                     <?php foreach ($hallOfFame as $joueur) : ?>
-                        <li>
+                        <li  <?php if ( $joueur['pseudo'] == $_SESSION['user']) : ?> class="connecte" <?php endif; ?> >
                             <?= htmlspecialchars($joueur['pseudo']) ?> : <?= htmlspecialchars($joueur['score']) ?> points
                         </li>
                     <?php endforeach; ?>

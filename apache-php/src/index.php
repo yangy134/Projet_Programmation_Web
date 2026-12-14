@@ -29,7 +29,17 @@ Flight::route('/', function () {
     $sql = "SELECT pseudo, (nv1_score + nv2_score + nv3_score + nv4_score) AS score FROM joueur ORDER BY score DESC LIMIT 5";
     $result = pg_query($db, $sql);
     $hallOfFame = pg_fetch_all($result);
-    Flight::render('accueil', ['hallOfFame' => $hallOfFame]);
+    // Récupère le score du joueur sélectionné
+    if (isset($_SESSION['user'])) { 
+        // On récupère le score du joueur
+        $user = $_SESSION['user'];
+        $sql = "SELECT (nv1_score + nv2_score + nv3_score + nv4_score) AS score FROM joueur WHERE $1 = pseudo LIMIT 1";
+        $result = pg_query_params($db, $sql, array($user));
+        $score_joueur = pg_fetch_all($result);
+        Flight::render('accueil', ['hallOfFame' => $hallOfFame, "score_joueur" => $score_joueur]);
+    } else{
+        Flight::render('accueil', ['hallOfFame' => $hallOfFame]);
+    }; 
 });
 
 Flight::route('POST /inscrit', function () {
