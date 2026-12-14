@@ -64,6 +64,9 @@
         <form action="/inscription">
             <button>Inscris-toi !</button>
         </form>
+        <form action="/score_nv1">
+            <button>accès score nv1 (pour test)</button>
+        </form>
     </div>
     <p>bonsoir world!!</p>
 </body>

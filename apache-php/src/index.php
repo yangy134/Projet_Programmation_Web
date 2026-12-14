@@ -100,6 +100,9 @@ Flight::route('/inscription', function () {
     Flight::render('inscription');
 });
 
+Flight::route('/score_nv1', function () {
+    Flight::render('score_nv1');
+});
 
 Flight::route('/niveaux', function () {
     // On récupère les score si un joueur est connecté
