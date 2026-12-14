@@ -68,9 +68,3 @@ function checkSelectedItem() {
   }
 }
 setInterval(checkSelectedItem,100)
-
-
-
-
-
-

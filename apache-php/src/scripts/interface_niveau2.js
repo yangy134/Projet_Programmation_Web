@@ -13,6 +13,7 @@ let interface = Vue.createApp({
       duree: '...',
       sec: 0,
       is_heatmap: false,
+      dialogTxt: '...',
     };
   },
 
@@ -21,9 +22,9 @@ let interface = Vue.createApp({
     // On crée la carte
     this.initCarte();
     this.plot_item();
-    let quete = '...';
+    let quete = 'Voler le musée ???';
     this.set_quete(quete);
-    let objectif = '...';
+    let objectif = "LA REPUBLIQUE C'EST MOI";
     this.set_objectif(objectif);
   },
 
@@ -226,3 +227,8 @@ function mesurerTemps() {
 }
 
 setInterval(mesurerTemps,1000)
+
+document.getElementById('play').addEventListener('click', () => {
+  document.getElementById('txt_histoire').style.display = 'none';
+  document.getElementById('carte').style.display = 'block';
+})

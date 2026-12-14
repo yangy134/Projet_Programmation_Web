@@ -54,7 +54,7 @@ INSERT INTO objets (name,type,valeur,niveau,path,position,minZoom) VALUES
 ('disqueuse', 'recuperable','', 1, 'images/disqueuse.png', ST_SetSRID(ST_MakePoint(2.352400353111358,48.86157463062865), 4326),19),
 ('joyaux', 'cache','', 1, 'images/joyaux.png', ST_SetSRID(ST_MakePoint(2.3367686545276554,48.85974880711286), 4326),19),
 ('vitre', 'interactif','', 1, 'images/vitre.png', ST_SetSRID(ST_MakePoint(2.3366414944856233,48.85949355480865), 4326),19),
-('carte_indice', 'recuperable','', 2, 'images/papier.png', ST_SetSRID(ST_MakePoint(2.348024754127242,48.860632031047224), 4326),19);
+('carte_indice', 'recuperable','', 2, 'images/papier.png', ST_SetSRID(ST_MakePoint(2.363840,48.867522), 4326),19);
 
 
 CREATE TABLE public.contours_reg (

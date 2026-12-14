@@ -13,6 +13,7 @@ let interface = Vue.createApp({
       duree: '...',
       sec: 0,
       is_heatmap: false,
+      dialog: '...',
     };
   },
 
@@ -207,17 +208,33 @@ let interface = Vue.createApp({
       }
     },    
 
+    play() {
+      console.log('...');
+      const divCarte = document.querySelector("#carte");
+      divCarte.style.display = "";
+      const divTxt = document.querySelector("#txt_histoire");
+      divCarte.style.display = "none";
+    }
+
   },
 }).mount("#interface");
 
 
 function mesurerTemps() {
+  if (document.getElementById('carte').style.display == 'block'){
     let minutes = String(Math.floor(interface.sec / 60));
     let seconds = String(interface.sec - minutes * 60);
     minutes = minutes.length == 1 ? '0' + minutes : minutes;
     seconds = seconds.length == 1 ? '0' + seconds : seconds;
     interface.duree = minutes + ':' + seconds;
     interface.sec += 1;
-}
+  };
+};
 
-setInterval(mesurerTemps,1000)
+setInterval(mesurerTemps,1000);
+
+
+document.getElementById('play').addEventListener('click', () => {
+  document.getElementById('txt_histoire').style.display = 'none';
+  document.getElementById('carte').style.display = 'block';
+})
