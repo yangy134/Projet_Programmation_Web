@@ -60,7 +60,7 @@
             <?php if (!empty($hallOfFame)) : ?>
                 <ul>
                     <?php foreach ($hallOfFame as $joueur) : ?>
-                        <li  <?php if ( $joueur['pseudo'] == $_SESSION['user']) : ?> class="connecte" <?php endif; ?> >
+                        <li  <?php if (isset($_SESSION['user']) && $joueur['pseudo'] == $_SESSION['user']) : ?> class="connecte" <?php endif; ?> >
                             <?= htmlspecialchars($joueur['pseudo']) ?> : <?= htmlspecialchars($joueur['score']) ?> points
                         </li>
                     <?php endforeach; ?>
