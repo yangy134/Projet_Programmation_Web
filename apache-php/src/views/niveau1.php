@@ -59,7 +59,21 @@
                 <img id="pause" src="images/pause.png" alt="" @click="HeatMap()">
                 <p id="temps">{{duree}}</p>
             </div>
+
+            <dialog id="dialog">
+                <p>{{dialogTxt}}</p>
+                <form method="dialog">
+                    <button >Fermer</button>
+                </form>
+                
+            </dialog>
             
+        </div>
+
+        <div id="txt_histoire">
+            <h1>Bonjour à vous brigand</h1>
+            <p>Vous avez comme mission de dérober les joyaux de la couronne, pour ce faire vous allez avoir besoin d'un monte-charge pour accéder à la galerie d'Appolon dans laquelle se situe les joyaux et d'une disqueuse pour s'occuper de la vitre <br> Rejoignez d'abord notre agent infiltré à la fontaine de Châtelet les Halles, il a le code pour démarrer le monte-charge.</p>
+            <button id="play">PLAY</button>
         </div>
 
         <div id="inventaire">

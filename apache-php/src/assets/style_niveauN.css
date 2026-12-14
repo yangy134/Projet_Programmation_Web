@@ -31,6 +31,67 @@ body {
 #carte {
     grid-area : 1/1/1/1;
     cursor: default;
+    display: none;
+}
+
+#txt_histoire {
+    color:azure;
+    grid-area: 1/1/1/1;
+    background-color: black;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+}
+
+#txt_histoire h1 {
+    grid-row: 1;
+    margin: auto;
+    padding: 20px;
+}
+
+#txt_histoire p{
+    grid-row: 2;
+    padding: 20px;
+    margin: auto;
+}
+
+#play {
+    width: 10%;
+    margin: auto;
+    grid-row: 3;
+    padding: 5px 10px;
+    color: #eee;
+    border-radius: 4px;
+    background-color: #e0912f;
+    box-shadow: 0 1px 0 rgba(255,255,255,.1),
+                0 0 1px 1px rgba(255,255,255,.3) inset,
+                0 1px rgba(255,255,255,.4) inset;
+    border: 1px solid black;
+    text-shadow: 0 1px 1px rgba(0,0,0,.8);
+    outline:none;
+}
+
+#play:hover,
+#play:focus {
+    color: white;
+    background-color: #ffa930;
+    box-shadow: 0 1px 0 rgba(255,255,255,.1),
+                0 0 1px 1px rgba(255,255,255,.3) inset,
+                0 1px rgba(255,255,255,.4) inset,
+                0 0 5px rgb(235, 58, 58);
+    border-color: rgba(255, 255, 255, .2);
+}
+
+#play:active {
+    background-color: #ff7700;
+    box-shadow: 0 1px 2px rgba(0,0,0,.6) inset,
+                0 1px 0 rgba(255,255,255,.3);
+    border: 1px solid black;
+}
+
+#dialog {
+    color:azure;
+    background-color: black;
+    max-width: 50%;
 }
 
 #navi {
