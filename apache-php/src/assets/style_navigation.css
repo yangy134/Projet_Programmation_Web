@@ -7,7 +7,7 @@
 
 
 body{
-    background : linear-gradient(rgba(240, 240, 227, 0.7), rgba(240, 240, 227, 0.7)), url("https://medusa-cartes.s3.fr-par.scw.cloud/1779188995714-IMG_9668-2.jpg");
+    background : linear-gradient(rgba(240, 240, 227, 0.7), rgba(240, 240, 227, 0.7)), url("../images/fond.jpg");
     background-size: cover;
     background-attachment: fixed;
     margin : 0 ;
