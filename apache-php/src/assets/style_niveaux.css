@@ -1,5 +1,11 @@
 
 
+@keyframes txt_flottant {
+    0%       { transform: translateY(0.5em); }
+    50%      { transform: translateY(-0.2em); }
+    100%     {transform: translateY(0.5em);}
+}
+
 
 /* contenu hors barre de navigation*/
 
@@ -22,16 +28,22 @@
     grid-template-columns: repeat(3, 1fr);
     max-width: 1200px;
     width: 90%;
-    background-color: rgb(68, 43, 6);
+    background-color: rgb(57, 42, 14);
+    border-radius: 10px;
     padding: 20px;
     color: white;
     place-items: center;
     text-align: center;
     font-size: 14px;
     margin-top: 30px;
+    text-decoration: none;
 
     /* transitions */
     transition: transform 0.3s ease;
+}
+
+.blocage .niveau{
+    width: 100%;
 }
 
 .niveau:hover{
@@ -39,8 +51,43 @@
     background-color: rgb(96, 71, 34);
 }
 
+.blocage{
+    position: relative;
+    width: 90%;
+    border-radius: 10px;
+}
+
+.blocage::after {
+    content: "Coming soon..."; 
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    cursor: not-allowed;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.573);
+
+    display: flex;
+    justify-content: center;
+    align-items:center;
+    color: white;
+    font-size: 40px;
+    font-family: "Mogra", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
 p{
     font-family: "Mogra", system-ui;
     font-weight: 400;
     font-style: normal;
+    z-index: 100;
+}
+
+h1{
+    font-family: "Mogra", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    animation: txt_flottant 2s ease-in-out infinite;
 }
