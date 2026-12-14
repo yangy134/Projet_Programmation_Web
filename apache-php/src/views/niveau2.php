@@ -61,7 +61,18 @@
                 <img id="pause" src="images/pause.png" alt="" @click="HeatMap()">
                 <p id="temps">{{duree}}</p>
             </div>
-            
+            <dialog id="dialog">
+                <p>{{dialogTxt}}</p>
+                <form method="dialog">
+                    <button >Fermer</button>
+                </form>
+            </dialog>
+        </div>
+
+        <div id="txt_histoire">
+            <h1>Bonjour à vous brigand</h1>
+            <p>On doit voler un musée mais on ne sait pas lequel... pour des raisons de sécurités notre commanditaire ne veut pas encore nous dire. Comme première indication nous avons "LA REPUBLIQUE, C'EST MOI", je ne vois pas trop ce que ça veut dire... </p>
+            <button id="play">PLAY</button>
         </div>
 
         <div id="inventaire">
