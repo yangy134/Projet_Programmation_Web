@@ -13,7 +13,7 @@
     <entry key="database">mydb</entry>
     <entry key="schema">public</entry>
     <entry key="user">postgres</entry>
-    <entry key="passwd">crypt2:wfGy1Sj1vG+rmUDmu9oirv7CWrLIv6YR1AB+pUAEKWg=</entry>
+    <entry key="passwd">postgres</entry>
     <entry key="namespace">projetweb</entry>
     <entry key="Expose primary keys">false</entry>
     <entry key="max connections">10</entry>
