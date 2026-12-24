@@ -57,17 +57,17 @@
                 <label>Ton mot de passe: <input type="password" name="pass" ></label><br>
                 <button>Envoyer</button>
             </form>
+            <form action="/inscription">
+                <p>Pas encore inscrit ?</p>
+                <button>Inscris-toi !</button>
+            </form>
             <?
             } 
         ?>
-        <p>Pas encore inscrit ?</p>
-        <form action="/inscription">
-            <button>Inscris-toi !</button>
-        </form>
-        <form action="/score_nv1">
-            <button>accès score nv1 (pour test)</button>
-        </form>
+
     </div>
-    <p>bonsoir world!!</p>
+    <form action="/score_nv1">
+        <button id="acces_score">accès score nv1 (pour test)</button>
+    </form>
 </body>
 </html>

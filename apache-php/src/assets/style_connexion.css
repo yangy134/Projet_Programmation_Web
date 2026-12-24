@@ -9,10 +9,12 @@
     align-items: center;
     text-align: center;
     position: fixed;
-    left: calc(50% - 200px);
+    top: 200px;
+    left: 50%;
+    transform: translate(-50%, -50%);
 
-    height: calc(100% - 400px);
-    width: 400px;
+    height: fit-content;
+    width: fit-content;
 
     color: rgb(244, 241, 232);
     background-color: #482c10ae;
@@ -28,6 +30,40 @@
 }
 
 form{
+    font-family: "Mogra", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.connexion button{
+    padding: 5px;
+    background-color: rgb(57, 42, 14);
+    border-radius: 5px;
+    border-width: 2px;
+    border-color: rgb(244, 241, 232);
+    color: rgb(244, 241, 232);
+    font-family: "Mogra", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    transition: transform 0.3s ease;
+}
+
+.connexion button:hover{
+    transform: scale(1.1);
+    background-color: rgb(97, 79, 47);
+}
+
+#acces_score{
+    margin-top: 1000px;
+}
+
+input{
+    border-radius: 5px;
+    background-color: rgb(244, 241, 232);
+    border-radius: 5px;
+    border-width: 2px;
+    border-color: rgb(57, 42, 14);
+    color: rgb(57, 42, 14);
     font-family: "Mogra", system-ui;
     font-weight: 400;
     font-style: normal;

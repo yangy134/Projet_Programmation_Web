@@ -63,14 +63,21 @@ nav form{
     transition: transform 0.3s ease;
 }
 
-nav form:hover{
+nav form button:hover{
     transform: scale(1.1);
+    background-color: rgb(113, 95, 60);
 }
 
 nav form button{
+    padding: 5px;
+    background-color: rgb(77, 61, 32);
+    border-radius: 5px;
+    border-width: 3px;
+    border-color: rgb(244, 241, 232);
+    color: rgb(244, 241, 232);
     font-family: "Mogra", system-ui;
     font-weight: 400;
     font-style: normal;
-    padding: 5px;
-    color: rgb(0, 0, 0); 
+    transition: transform 0.3s ease;
 }
+
