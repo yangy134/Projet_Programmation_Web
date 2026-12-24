@@ -66,8 +66,19 @@ map.on("click", function (evt) {
     // Si on est sur les joyaux alors c'est gagné
     else if (json != null && json.name == "joyaux") {
         interface.dialogTxt = 'Gagné !!!';
+        // On commence par récupérer le temps
+        let tmp = interface.sec;
+        // On regarde si le joueur a trouvé la solution en moins de 10 minutes
+        let score = -1;
+        if (tmp<600){
+          // Si oui, moins il a mis de temps plus il a de points
+          score = (600 - tmp)*2;
+        }else{
+          // Sinon il a juste 10 points (ce gros loser)
+          score = 10;
+        }
         document.getElementById("dialog").showModal();
-        window.location.replace("http://localhost:1234/score_nv1");
+        window.location.replace("http://localhost:1234/score_nv1?score=" + encodeURIComponent(score));
     }
 
   });

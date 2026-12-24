@@ -101,6 +101,15 @@ Flight::route('/inscription', function () {
 });
 
 Flight::route('/score_nv1', function () {
+    // On récupère le score dans la requête GET s'il y est
+    if (isset($_GET['score']) && isset($_SESSION['user'])){
+        $score = $_GET['score'];
+        // On modifie le score du joueur et le statut du niveau
+        $db = Flight::get("db");
+        $user = $_SESSION['user'];
+        $sql = "UPDATE joueur SET nv1_score = $1, nv1_fini = $2 WHERE $3 = pseudo";
+        $result = pg_query_params($db, $sql, array($score, true, $user));
+    } 
     // On récupère les score si un joueur est connecté
     if (isset($_SESSION['user'])) { 
         $db = Flight::get("db");

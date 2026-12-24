@@ -231,6 +231,7 @@ function mesurerTemps() {
   };
 };
 
+
 setInterval(mesurerTemps,1000);
 
 
