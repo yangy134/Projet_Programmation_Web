@@ -46,7 +46,7 @@
         <div class="affichage_score">
             <h2>Tu as braqué le Louvre !!</h2>
             <p>Bon en vrai, c'était facile...</p>
-            <p id="score"> Ton score : 0</p>
+            <p id="score"> Ton score : <?php if (!empty($score_nv1)) : ?> <?= htmlspecialchars($score_nv1[0]['nv1_score'])?> <?php else: ?> 0 <?php endif; ?> </p>
             <form action="/niveaux">
                 <button> Retourner sur la page des niveaux</button>
             </form>
