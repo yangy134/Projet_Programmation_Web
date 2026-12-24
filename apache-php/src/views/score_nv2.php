@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style_navigation.css">
+    <link rel="stylesheet" href="assets/style_score.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mogra&display=swap" rel="stylesheet">
+    <title>Score</title>
+</head>
+<body>
+    
+<header>
+        <nav>
+            <a href="/">
+                <img src="images/Logo-escapegame-blanc.png" alt="logo de l'escape game">
+            </a>
+            <ul>
+                <li>La meilleure escape game du monde!!!</li>
+            </ul>
+            <?php 
+                    if(isset($_POST['user'])){
+                    $_SESSION['user'] = $_POST['user'];
+                    };
+                    if (isset($_SESSION['user'])) { 
+                    ?>
+                        <form action="/connexion">
+                            <button type="submit"> Bonjour <?php echo $_SESSION['user'] ?> </button>
+                        </form> 
+                    <?
+                    } else { 
+                    ?> 
+                    <form action="/connexion">
+                        <button type="submit">Se connecter</button>
+                    </form>
+                    <?
+                    } 
+                ?> 
+        </nav>
+    </header>
+
+    <div class="contenu">
+        <p id="bravo"> Bravo ! Tu as réussi !</p>
+        <div class="affichage_score" id="nv2">
+            <h2>Tu as braqué le musée Jacques Chirac !!</h2>
+            <p id="score"> Ton score : <?php if (!empty($score_nv2)) : ?> <?= htmlspecialchars($score_nv2[0]['nv2_score'])?> <?php else: ?> 0 <?php endif; ?> </p>
+            <form action="/niveaux">
+                <button> Retourner sur la page des niveaux</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

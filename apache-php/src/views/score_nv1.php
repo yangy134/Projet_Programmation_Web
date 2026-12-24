@@ -43,7 +43,7 @@
 
     <div class="contenu">
         <p id="bravo"> Bravo ! Tu as réussi !</p>
-        <div class="affichage_score">
+        <div class="affichage_score" id="nv1">
             <h2>Tu as braqué le Louvre !!</h2>
             <p>Bon en vrai, c'était facile...</p>
             <p id="score"> Ton score : <?php if (!empty($score_nv1)) : ?> <?= htmlspecialchars($score_nv1[0]['nv1_score'])?> <?php else: ?> 0 <?php endif; ?> </p>

@@ -67,7 +67,8 @@ map.on("click", function (evt) {
     else if (json != null && json.name == "joyaux") {
         interface.dialogTxt = 'Gagné !!!';
         document.getElementById("dialog").showModal();
-        window.location.replace("http://localhost:1234");
+        window.location.replace("http://localhost:1234/score_nv1");
     }
+
   });
 });

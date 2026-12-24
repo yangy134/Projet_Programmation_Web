@@ -22,7 +22,6 @@
 
 .affichage_score{
     color: white;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../images/louvre.avif);
     background-size: cover;
     border-radius:10px;
     background-position: center;
@@ -35,6 +34,16 @@
     text-align: center;
     justify-content:center;
 }
+
+#nv1{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../images/louvre.avif);
+}
+
+#nv2{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../images/chirac.jpg);
+}
+
+
 
 .affichage_score h2{
     font-size: clamp(2rem, 1.5vw + 0.5rem, 4rem);
