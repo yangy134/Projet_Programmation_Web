@@ -26,7 +26,7 @@
     background-size: cover;
     border-radius:10px;
     background-position: center;
-    width: 80% ;
+    width: clamp(70%, 94.3% - 1.2vw, 90%);
     aspect-ratio: 16 / 9;
     font-family: "Mogra", system-ui;
 
@@ -37,8 +37,7 @@
 }
 
 .affichage_score h2{
-    margin-top: 50px;
-    font-size: 30px;
+    font-size: clamp(2rem, 1.5vw + 0.5rem, 4rem);
 }
 
 .affichage_score p{
@@ -53,4 +52,13 @@
     position:relative;
     padding:10px;
     font-size:30px;
+}
+
+.affichage_score form button{
+    font-family: "Mogra", system-ui;
+    padding: 5px;
+    font-size: 15px;
+    border-radius: 7px;
+    background-color: rgb(143, 129, 97);
+    border: 3px solid #3b2a0a;
 }
