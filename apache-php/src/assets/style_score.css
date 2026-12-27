@@ -70,4 +70,10 @@
     border-radius: 7px;
     background-color: rgb(143, 129, 97);
     border: 3px solid #3b2a0a;
+    transition: transform 0.3s ease;
+}
+
+.affichage_score form button:hover{
+    transform: scale(1.1);
+    background-color: rgb(175, 158, 131);
 }

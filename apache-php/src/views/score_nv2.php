@@ -52,5 +52,8 @@
         </div>
     </div>
 
+    <canvas id="canvas-confettis" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+    <script src="scripts/confettis.js"></script>
+
 </body>
 </html>

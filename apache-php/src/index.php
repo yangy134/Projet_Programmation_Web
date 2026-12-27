@@ -43,19 +43,32 @@ Flight::route('/', function () {
 });
 
 Flight::route('POST /inscrit', function () {
+
     $db = Flight::get("db");
+
     // On enregistre l'élément créé dans la BDD
     if (isset($_POST['user']) and isset($_POST['pass'])) {
 
         $user = $_POST['user'];
         $pass = $_POST['pass'];
 
-        $sql = "INSERT INTO joueur (pseudo, mdp, nv1_fini, nv1_score, nv2_fini, nv2_score, nv3_fini, nv3_score, nv4_fini, nv4_score) 
-        VALUES ($1, $2, false, 0, false, 0, false, 0, false, 0)";
-
-        $result = pg_query_params($db, $sql, array($user, $pass));
+        // On vérifie que le pseudo n'est pas déjà pris
+        $sql = "SELECT * FROM joueur WHERE pseudo = $1";
+        $result = pg_query_params($db, $sql, array($user));
+        if ($result && pg_num_rows($result)){
+            // S'il est déjà pris, on renvoie un pop-up
+            echo "<script>
+            alert('Ce pseudo est déjà pris!');
+            window.location.href = 'inscription';
+            </script>";
+        }else{
+            // Sinon, on enregsitre le nouveau compte et on redirige vers le menu
+            $sql = "INSERT INTO joueur (pseudo, mdp, nv1_fini, nv1_score, nv2_fini, nv2_score, nv3_fini, nv3_score, nv4_fini, nv4_score) 
+            VALUES ($1, $2, false, 0, false, 0, false, 0, false, 0)";
+            $result = pg_query_params($db, $sql, array($user, $pass));
+            Flight::redirect('/');
+        }
     } 
-    Flight::redirect('/');
 });
 
 Flight::route('POST /tentative_connexion', function () {
