@@ -5,6 +5,13 @@
     100%     {transform: translateY(0.5em);}
 }
 
+@keyframes herisson_flottant {
+    0%, 100% {transform: translateY(0.4em) scale(1.15, 0.85);}
+    15% {transform: translateY(0.1em) scale(0.9, 1.15);}
+    50% {transform: translateY(-0.8em) scale(1, 1);}
+    85% {transform: translateY(0.1em) scale(0.92, 1.1);}
+}
+
 .contenu{
     display: flex;
     flex-direction: column;
@@ -76,4 +83,34 @@
 .affichage_score form button:hover{
     transform: scale(1.1);
     background-color: rgb(175, 158, 131);
+}
+
+.affichage_score .grid_herisson{
+    background-image: linear-gradient(rgba(14, 60, 16, 0.6), rgba(14, 60, 16, 0.6)), url(../images/herbe.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    width: fit-content;
+    height: 60px;
+    
+    border-radius: 10px;
+    margin: 20px auto;
+
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items:center;
+    justify-items: center;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.affichage_score .grid_herisson img{
+    height: 60px ;
+    width: auto ;
+    animation: herisson_flottant 1s ease-in-out infinite;
+}
+
+.affichage_score .grid_herisson p{
+    font-size: 15px;
 }
