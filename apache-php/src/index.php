@@ -114,15 +114,26 @@ Flight::route('/inscription', function () {
 });
 
 Flight::route('/score_nv1', function () {
+    // On récupère un score actuel si on en a un
+    if (isset($_GET['score'])){
+        $score_actuel = $_GET['score'];
+    }else{
+        $score_actuel = 0;
+    }
     // On récupère le score dans la requête GET s'il y est
     if (isset($_GET['score']) && isset($_SESSION['user'])){
         $score = $_GET['score'];
         // On modifie le score du joueur et le statut du niveau
         $db = Flight::get("db");
         $user = $_SESSION['user'];
-        $sql = "UPDATE joueur SET nv1_score = $1, nv1_fini = $2 WHERE $3 = pseudo";
-        $result = pg_query_params($db, $sql, array($score, true, $user));
+        $sql = "UPDATE joueur SET nv1_score = $1, nv1_fini = $2 WHERE $3 = pseudo AND ($4 > nv1_score)";
+        $result = pg_query_params($db, $sql, array($score, true, $user, $score));
     } 
+    // Récupère le leaderboard du niveau 1
+    $db = Flight::get("db");
+    $sql = "SELECT pseudo, nv1_score AS score FROM joueur ORDER BY score DESC LIMIT 5";
+    $result = pg_query($db, $sql);
+    $lead_nv1 = pg_fetch_all($result);
     // On récupère les score si un joueur est connecté
     if (isset($_SESSION['user'])) { 
         $db = Flight::get("db");
@@ -132,13 +143,33 @@ Flight::route('/score_nv1', function () {
         $result = pg_query_params($db, $sql, array($user));
         $score_nv1 = pg_fetch_all($result);
         // Puis on renvoie dans la requête les informations
-        Flight::render('score_nv1', ['score_nv1' => $score_nv1]);
+        Flight::render('score_nv1', ['score_nv1' => $score_nv1, "lead_nv1" => $lead_nv1, "score_actuel" => $score_actuel]);
     }else{
         Flight::render('score_nv1');
     };
 });
 
 Flight::route('/score_nv2', function () {
+        // On récupère un score actuel si on en a un
+    if (isset($_GET['score'])){
+        $score_actuel = $_GET['score'];
+    }else{
+        $score_actuel = 0;
+    }
+    // On récupère le score dans la requête GET s'il y est
+    if (isset($_GET['score']) && isset($_SESSION['user'])){
+        $score = $_GET['score'];
+        // On modifie le score du joueur et le statut du niveau
+        $db = Flight::get("db");
+        $user = $_SESSION['user'];
+        $sql = "UPDATE joueur SET nv2_score = $1, nv2_fini = $2 WHERE $3 = pseudo AND ($4 > nv2_score)";
+        $result = pg_query_params($db, $sql, array($score, true, $user, $score));
+    } 
+    // Récupère le leaderboard du niveau 2
+    $db = Flight::get("db");
+    $sql = "SELECT pseudo, nv2_score AS score FROM joueur ORDER BY score DESC LIMIT 5";
+    $result = pg_query($db, $sql);
+    $lead_nv2 = pg_fetch_all($result);
     // On récupère les score si un joueur est connecté
     if (isset($_SESSION['user'])) { 
         $db = Flight::get("db");
@@ -148,7 +179,7 @@ Flight::route('/score_nv2', function () {
         $result = pg_query_params($db, $sql, array($user));
         $score_nv2 = pg_fetch_all($result);
         // Puis on renvoie dans la requête les informations
-        Flight::render('score_nv2', ['score_nv2' => $score_nv2]);
+        Flight::render('score_nv2', ['score_nv2' => $score_nv2, "lead_nv2" => $lead_nv2, "score_actuel" => $score_actuel]);
     }else{
         Flight::render('score_nv2');
     };

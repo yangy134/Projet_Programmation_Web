@@ -44,16 +44,48 @@
     <div class="contenu">
         <p id="bravo"> Bravo ! Tu as réussi !</p>
         <div class="affichage_score" id="nv2">
-            <h2>Tu as braqué le musée Jacques Chirac !!</h2>
-            <p id="score"> Ton score : <?php if (!empty($score_nv2)) : ?> <?= htmlspecialchars($score_nv2[0]['nv2_score'])?> <?php else: ?> 0 <?php endif; ?> </p>
-            <form action="/niveaux">
-                <button> Retourner sur la page des niveaux</button>
-            </form>
+            <h2 id="titre">Tu as braqué le musée Jacques Chirac !!</h2>
+            <div class="grid_herisson">
+                <img src="../images/herisson.png" alt="un herisson">
+                <p>Nouveaux hérissons trouvés: </p>
+                <p>0</p>
+            </div>
+
+            <div class="recap">
+                <h2>Récap' des scores</h2>
+                <p id="score_actuel"> Cette partie: <?php if (!empty($score_actuel)) : ?> <?= htmlspecialchars($score_actuel)?> <?php else: ?> 0 <?php endif; ?> </p>
+                <p id="meilleur_score"> Ton meilleur score: <?php if (!empty($score_nv2)) : ?> <?= htmlspecialchars($score_nv2[0]['nv2_score'])?> <?php else: ?> 0 <?php endif; ?> </p>
+            </div>
+
+            <div class="leaderboard_niveau">
+                <h2>Leaderboard du niveau</h2>
+                    <?php if (!empty($lead_nv2)) : ?>
+                        <ul>
+                            <?php foreach ($lead_nv2 as $joueur) : ?>
+                                <li  <?php if (isset($_SESSION['user']) && $joueur['pseudo'] == $_SESSION['user']) : ?> class="connecte" <?php endif; ?> >
+                                    <?= htmlspecialchars($joueur['pseudo']) ?> : <?= htmlspecialchars($joueur['score']) ?> points
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php else : ?>
+                        <p> Aucun score enregistré ! </p>
+                    <?php endif; ?>
+                </div>
+
+                <form action="/niveaux">
+                    <button> Retourner sur la page des niveaux</button>
+                </form>
+
+            </div>
         </div>
-    </div>
+
 
     <canvas id="canvas-confettis" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
     <script src="scripts/confettis.js"></script>
 
+        </div>
+    </div>
+
+    
 </body>
 </html>

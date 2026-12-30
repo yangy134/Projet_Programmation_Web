@@ -45,7 +45,7 @@
         <p id="bravo"> Bravo ! Tu as réussi !</p>
         <div class="affichage_score" id="nv1">
 
-            <h2>Tu as braqué le Louvre !!</h2>
+            <h2 id="titre">Tu as braqué le Louvre !!</h2>
             <p>Bon en vrai, c'était facile...</p>
 
             <div class="grid_herisson">
@@ -55,8 +55,24 @@
             </div>
 
             <div class="recap">
-                <h2>Le Récap'</h2>
-                <p> Ton score : <?php if (!empty($score_nv1)) : ?> <?= htmlspecialchars($score_nv1[0]['nv1_score'])?> <?php else: ?> 0 <?php endif; ?> </p>
+                <h2>Récap' des scores</h2>
+                <p id="score_actuel"> Cette partie: <?php if (!empty($score_actuel)) : ?> <?= htmlspecialchars($score_actuel)?> <?php else: ?> 0 <?php endif; ?> </p>
+                <p id="meilleur_score"> Ton meilleur score: <?php if (!empty($score_nv1)) : ?> <?= htmlspecialchars($score_nv1[0]['nv1_score'])?> <?php else: ?> 0 <?php endif; ?> </p>
+            </div>
+
+            <div class="leaderboard_niveau">
+                <h2>Leaderboard du niveau</h2>
+                <?php if (!empty($lead_nv1)) : ?>
+                    <ul>
+                        <?php foreach ($lead_nv1 as $joueur) : ?>
+                            <li  <?php if (isset($_SESSION['user']) && $joueur['pseudo'] == $_SESSION['user']) : ?> class="connecte" <?php endif; ?> >
+                                <?= htmlspecialchars($joueur['pseudo']) ?> : <?= htmlspecialchars($joueur['score']) ?> points
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php else : ?>
+                    <p> Aucun score enregistré ! </p>
+                <?php endif; ?>
             </div>
 
             <form action="/niveaux">
