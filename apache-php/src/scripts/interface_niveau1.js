@@ -13,7 +13,8 @@ let interface = Vue.createApp({
       duree: '...',
       sec: 0,
       is_heatmap: false,
-      dialog: '...',
+      dialogTxt: '...',
+      score: 0,
     };
   },
 
@@ -214,7 +215,15 @@ let interface = Vue.createApp({
       divCarte.style.display = "";
       const divTxt = document.querySelector("#txt_histoire");
       divCarte.style.display = "none";
-    }
+    },
+
+    getScore() {
+      return this.score;
+    },
+
+    addScore(ds) {
+      this.score+=ds;
+    },
 
   },
 }).mount("#interface");

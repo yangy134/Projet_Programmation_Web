@@ -14,6 +14,7 @@ let interface = Vue.createApp({
       sec: 0,
       is_heatmap: false,
       dialogTxt: '...',
+      score: 0,
     };
   },
 
@@ -116,6 +117,7 @@ let interface = Vue.createApp({
         })
         .then((results) => {
           results.forEach((result) => {
+            console.log(result);
             let position = [result.lat, result.long];
             let maFeature = new ol.Feature(
               new ol.geom.Point(ol.proj.fromLonLat(position)),
@@ -208,6 +210,14 @@ let interface = Vue.createApp({
         this.map.removeLayer(this.heatmapLayer);
         this.is_heatmap = false;
       }
+    },
+
+    getScore() {
+      return this.score;
+    },
+
+    addScore(ds) {
+      this.score+=ds;
     },
 
   },
